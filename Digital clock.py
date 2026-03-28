@@ -1,22 +1,23 @@
-from tkinter import Label, Tk 
+from tkinter import Label, Tk
 import time
-app_window = Tk() 
-app_window.title("Digital Clock") 
-app_window.geometry("490x160") 
-app_window.resizable(1,1)
 
-text_font= ("Boulder", 68, 'bold')
+app_window = Tk()
+app_window.title("Digital Clock")
+app_window.geometry("490x160")
+app_window.resizable(0, 0)
+
+text_font = ("Arial", 68, "bold")
 background = "#f3e750"
-foreground= "#FF0000"
+foreground = "#FF0000"
 border_width = 30
 
-label = Label(app_window, font=text_font, bg=background, fg=foreground, bd=border_width) 
-label.grid(row=0, column=1)
+label = Label(app_window, font=text_font, bg=background, fg=foreground, bd=border_width)
+label.grid(row=0, column=0, padx=20, pady=20)
 
-def digital_clock(): 
-   time_live = time.strftime("%H:%M:%S")
-   label.config(text=time_live) 
-   label.after(200, digital_clock)
+def digital_clock():
+    time_live = time.strftime("%H:%M:%S")
+    label.config(text=time_live)
+    label.after(1000, digital_clock)
 
 digital_clock()
 app_window.mainloop()
